@@ -1,0 +1,115 @@
+import {
+    NAV_ITEM_TYPE_TITLE,
+    NAV_ITEM_TYPE_ITEM,
+    NAV_ITEM_TYPE_COLLAPSE,
+} from '@/constants/navigation.constant'
+
+const navigationConfig = [
+    {
+        key: 'home',
+        path: '/home',
+        title: 'Dashboard',
+        translateKey: 'nav.home',
+        icon: 'dashboard',
+        type: NAV_ITEM_TYPE_ITEM,
+        authority: [],
+        subMenu: [],
+    },
+    {
+        key: 'rack',
+        path: '/rack',
+        title: 'rack',
+        translateKey: 'nav.rack',
+        icon: 'rack',
+        type: NAV_ITEM_TYPE_ITEM,
+        authority: [],
+        subMenu: [],
+    },
+
+    {
+        key: 'template',
+        path: '/template',
+        title: 'Template',
+        translateKey: 'nav.template',
+        icon: 'template',
+        type: NAV_ITEM_TYPE_ITEM,
+        authority: [],
+        subMenu: [],
+    },
+
+
+    {
+        key: 'node',
+        path: '/node',
+        title: 'Node',
+        translateKey: 'nav.node',
+        icon: 'node',
+        type: NAV_ITEM_TYPE_ITEM,
+        authority: [],
+        subMenu: [],
+    },
+    {
+        key: 'epaper',
+        path: '/epaper',
+        title: 'ePaper',
+        translateKey: 'nav.epaper',
+        icon: 'epaper',
+        type: NAV_ITEM_TYPE_ITEM,
+        authority: [],
+        subMenu: [],
+    },
+    {
+        key: 'station',
+        path: '/station',
+        title: 'Station',
+        translateKey: 'nav.station',
+        icon: 'station',
+        type: NAV_ITEM_TYPE_ITEM,
+        authority: [],
+        subMenu: [],
+    },
+    {
+        key: 'branch',
+        path: '/branch',
+        title: 'Branch',
+        translateKey: 'nav.branch',
+        icon: 'branch',
+        type: NAV_ITEM_TYPE_ITEM,
+        authority: [],
+        subMenu: [],
+    },
+
+    {
+        key: 'user',
+        path: '/user',
+        title: 'User',
+        translateKey: 'nav.user',
+        icon: 'user',
+        type: NAV_ITEM_TYPE_ITEM,
+        authority: [],
+        subMenu: [],
+    },
+    {
+        key: 'role',
+        path: '/role',
+        title: 'Role',
+        translateKey: 'nav.role',
+        icon: 'role',
+        type: NAV_ITEM_TYPE_ITEM,
+        authority: [],
+        subMenu: [],
+    },
+    {
+        key: 'setting',
+        path: '/setting',
+        title: 'Setting',
+        translateKey: 'nav.setting',
+        icon: 'setting',
+        type: NAV_ITEM_TYPE_ITEM,
+        authority: [],
+        subMenu: [],
+    },
+
+]
+
+export default navigationConfig
