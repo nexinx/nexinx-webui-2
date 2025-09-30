@@ -43,7 +43,53 @@ The interface includes some the following key components:
 * Station:	Grouping of nodes or physical locations
 * User:	User account management and access control
 * Role:	Role-based permission system
-* Setting:	System-wide configuration optio
+* Setting:	System-wide configuration option
+
+## Routing to localhost development
+root directory -> vite.config.js must set
+
+**Step 1: Add this to frontend**
+
+```
+  server: {
+    // port:5173,
+    proxy: {
+      '/api': {
+        target: 'http://localhost:8080',
+        changeOrigin: true,
+        secure: false
+      }
+    }
+  },
+```
+**Step 2: Add this to backend**
+```
+quarkus.http.cors.origins=${CORS_ORIGINS:http://localhost:5173}
+```
+
+**Step 3: Must enableMock: false**
+src/configs/app.config.js
+
+```
+const appConfig = {
+    apiPrefix: '/api/v1',
+    authenticatedEntryPath: '/home',
+    unAuthenticatedEntryPath: '/sign-in',
+    locale: 'en',
+    accessTokenPersistStrategy: 'cookies',
+    enableMock: false,
+    activeNavTranslation: false,
+}
+```
+
+**How it works:**
+
+1. In browser network request will be http://localhost:5173/api/v1/...  
+
+2. vite.js internal route traffic to http://localhost:8080/api/v1/.... 
+
+Do not confuse what browser send. Vite proxy will handle this task
+
 
 
 

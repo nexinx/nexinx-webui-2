@@ -26,8 +26,8 @@ function AuthProvider({ children }) {
         (state) => state.setSessionSignedIn,
     )
     const { token, setToken } = useToken()
-    const  [tokenState, setTokenState] = useState(token)
-
+    const [tokenState, setTokenState] = useState(token)
+    
     const authenticated = Boolean(tokenState && signedIn)
 
     const navigatorRef = useRef(null)
@@ -36,10 +36,13 @@ function AuthProvider({ children }) {
         const search = window.location.search
         const params = new URLSearchParams(search)
         const redirectUrl = params.get(REDIRECT_URL_KEY)
+      
 
-        navigatorRef.current?.navigate(
-            redirectUrl ? redirectUrl : appConfig.authenticatedEntryPath,
-        )
+       // TO DO
+        // navigatorRef.current?.navigate(
+        // redirectUrl ? redirectUrl : appConfig.authenticatedEntryPath,
+        // )
+        window.location.reload();
     }
 
     const handleSignIn = (tokens, user) => {
@@ -125,7 +128,6 @@ function AuthProvider({ children }) {
                 authenticated,
                 user,
                 signIn,
-                signUp,
                 signOut,
                 oAuthSignIn,
             }}

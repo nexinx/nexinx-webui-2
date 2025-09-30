@@ -31,11 +31,16 @@ export const protectedRoutes = [
         component: lazy(() => import('@/views/pages/Node')),
         authority: [],
     },
-
     {
         key: 'epaper',
         path: '/epaper',
         component: lazy(() => import('@/views/pages/Epaper')),
+        authority: [],
+    },
+    {
+        key: 'station',
+        path: '/station',
+        component: lazy(() => import('@/views/pages/Station')),
         authority: [],
     },
     {

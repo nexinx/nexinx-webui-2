@@ -21,7 +21,7 @@ const navigationIcon = {
     branch: <MdStorefront/>,
     user: <MdPeopleAlt/>,
     role: <MdAdminPanelSettings/>,
-    setting: < MdHandyman/>,
+    setting: <MdHandyman/>,
 }
 
 export default navigationIcon

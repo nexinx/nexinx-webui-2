@@ -10,12 +10,8 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 
 const validationSchema = z.object({
-    email: z
-        .string()
-        .min(1, { message: 'Please enter your email' }),
-    password: z
-        .string()
-        .min(1, { message: 'Please enter your password' }),
+    username: z.string().min(1, { message: 'Please enter your email' }),
+    password: z.string().min(1, { message: 'Please enter your password' }),
 })
 
 const SignInForm = (props) => {
@@ -25,31 +21,24 @@ const SignInForm = (props) => {
 
     const {
         handleSubmit,
-        formState: { errors },
-        control,
-    } = useForm({
-        defaultValues: {
-            email: 'admin-01@ecme.com',
-            password: '123Qwe',
-        },
+        formState: { errors },control,} = useForm({
+        defaultValues: { username: '', password: '',},
         resolver: zodResolver(validationSchema),
     })
 
     const { signIn } = useAuth()
 
     const onSignIn = async (values) => {
-        const { email, password } = values
+        const { username, password } = values
 
         if (!disableSubmit) {
             setSubmitting(true)
 
-            const result = await signIn({ email, password })
-
+            const result = await signIn({ username, password })
             if (result?.status === 'failed') {
                 setMessage?.(result.message)
             }
         }
-
         setSubmitting(false)
     }
 
@@ -62,13 +51,13 @@ const SignInForm = (props) => {
                     errorMessage={errors.email?.message}
                 >
                     <Controller
-                        name="email"
+                        name="username"
                         control={control}
                         render={({ field }) => (
                             <Input
                                 type="email"
                                 placeholder="Email"
-                                autoComplete="off"
+                                autoComplete="on"
                                 {...field}
                             />
                         )}
@@ -91,7 +80,7 @@ const SignInForm = (props) => {
                             <PasswordInput
                                 type="text"
                                 placeholder="Password"
-                                autoComplete="off"
+                                autoComplete="on"
                                 {...field}
                             />
                         )}
